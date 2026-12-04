@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Penerimaan Bahan Baku')
+@section('content')
+<div class="actions" style="justify-content:space-between"><h1>Penerimaan Bahan Baku</h1><a class="btn" href="{{ route('penerimaan.create') }}">Catat Penerimaan</a></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Kode</th><th>Supplier ID</th><th>Tanggal</th><th>Catatan</th></tr>@forelse($items as $item)<tr><td>{{ $item->kode_penerimaan }}</td><td>{{ $item->supplier_id }}</td><td>{{ $item->tanggal }}</td><td>{{ $item->keterangan ?? '-' }}</td></tr>@empty<tr><td colspan="4">Belum ada penerimaan.</td></tr>@endforelse</table></div>{{ $items->links() }}</div>
+<div class="card"><h2>Catat Kematian Ayam</h2><p class="muted">Masukkan ID detail penerimaan yang tersedia di tabel detail_penerimaan database.</p><form method="POST" action="{{ route('kematian.store') }}">@csrf<label>Detail penerimaan</label><select name="detail_penerimaan_id" required><option value="">Pilih detail penerimaan</option>@foreach($details as $d)<option value="{{ $d->id }}">Detail #{{ $d->id }} — penerimaan #{{ $d->penerimaan_id }} — {{ $d->jumlah_ekor }} ekor</option>@endforeach</select><label>Jumlah ayam mati (ekor)</label><input type="number" name="jumlah_mati" min="1" required><label>Tanggal dicatat</label><input type="date" name="tanggal_catat" value="{{ date('Y-m-d') }}" required><label>Keterangan</label><textarea name="keterangan"></textarea><button style="margin-top:15px">Simpan Kematian</button></form></div>
+@endsection

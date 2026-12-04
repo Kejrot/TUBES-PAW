@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title','Dashboard') - PoultryStock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#243041}.topbar{background:#183b32;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:bold}.topbar form{display:inline}.topbar button{background:transparent;padding:4px 8px}.shell{display:flex;min-height:calc(100vh - 58px)}.sidebar{width:235px;background:#fff;padding:20px 14px;border-right:1px solid #e3e8ed}.sidebar a{display:block;padding:10px 12px;margin:3px 0;color:#344054;text-decoration:none;border-radius:7px}.sidebar a:hover{background:#eaf3ef;color:#183b32}.content{flex:1;padding:28px;min-width:0}.card{background:#fff;border:1px solid #e5e9ee;border-radius:10px;padding:18px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.muted{color:#667085;font-size:14px}h1{margin-top:0;font-size:26px}h2{font-size:19px}label{display:block;font-weight:600;margin:13px 0 6px}input,select,textarea{width:100%;padding:10px;border:1px solid #cfd6de;border-radius:6px;font:inherit}button,.btn{display:inline-block;border:0;border-radius:6px;padding:10px 14px;background:#23634f;color:#fff;text-decoration:none;cursor:pointer}.btn-secondary{background:#64748b}.btn-danger{background:#b42318}table{width:100%;border-collapse:collapse;background:white;min-width:600px}th,td{padding:11px;border-bottom:1px solid #e8edf1;text-align:left}th{background:#f8fafb}.table-wrap{overflow:auto}.alert{padding:12px;border-radius:7px;margin-bottom:15px;background:#e8f5ee;color:#17603d}.actions{display:flex;gap:8px;flex-wrap:wrap}.error{color:#b42318}@media(max-width:700px){.shell{display:block}.sidebar{width:100%}.content{padding:16px}}
+</style></head><body>
+<header class="topbar"><div class="brand">PoultryStock</div><div>@auth {{ auth()->user()->nama ?: auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }}) <form action="{{ route('logout') }}" method="POST">@csrf<button type="submit">Keluar</button></form>@endauth</div></header>
+<div class="shell"><aside class="sidebar">
+<a href="{{ route('dashboard') }}">Dashboard</a>
+@if(in_array(auth()->user()->role,['owner','admin']))
+<a href="{{ route('suppliers.index') }}">Supplier</a><a href="{{ route('bahan_baku.index') }}">Bahan Baku</a><a href="{{ route('penerimaan.index') }}">Penerimaan & Kematian</a><a href="{{ route('produk.index') }}">Master Produk</a>
+@endif
+<a href="{{ route('produksi-data.index') }}">Produksi</a><a href="{{ route('kondisi-produk.index') }}">Kondisi Produk</a>
+@if(auth()->user()->role==='owner')<a href="{{ route('laporan.index') }}">Laporan & Riwayat</a>@endif
+</aside><main class="content">
+@if(session('success'))<div class="alert">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="alert" style="background:#fff1f0;color:#b42318"><strong>Periksa input:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+@yield('content')</main></div></body></html>
